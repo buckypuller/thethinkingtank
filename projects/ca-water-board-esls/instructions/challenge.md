@@ -1,0 +1,3 @@
+After saving Phase A, obtain both reports, both reproduction archives and any subsequent study under review. Reconcile the Level 1 leaching finding with the Level 2 interpretation of the Board’s 2003 method. Independently establish whether the seven reported differences concern implementation, documentation or scientific support.
+
+Check the reported Tier 2 routing behavior including 1,4-dioxane and both MCL settings. Recount affected outputs from the raw workbook. Test whether reported input errors survive endpoint selection. Check the upstream claims against the original papers. Label any finding outside the reviewed subset.
