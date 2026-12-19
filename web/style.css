@@ -70,16 +70,16 @@ p, dd { max-width: 68ch; text-wrap: pretty; }
 .reference, .note a { position: relative; }
 .reference::after, .note a::after { content: ""; position: absolute; inset: -.35rem; }
 .directory { border-bottom: 1px solid var(--ink); }
-.directory a {
+.directory > * {
   display: grid;
   grid-template-columns: 27.5% 1fr;
   align-items: baseline;
   padding: .65rem 0;
-  color: var(--ink);
   border-top: 1px solid var(--hairline);
-  text-decoration: none;
   line-height: 1.5;
 }
+.directory a { color: var(--ink); text-decoration: none; }
+.feed a { width: fit-content; }
 .directory code {
   width: fit-content;
   font: 1.125rem/1.45 var(--mono);
@@ -101,7 +101,6 @@ p, dd { max-width: 68ch; text-wrap: pretty; }
 .note span { display: block; }
 .note:target span { background: var(--periwinkle); }
 .imprint { display: flex; margin-top: clamp(3rem, 6vw, 5.25rem); }
-
 .imprint img { width: 50%; }
 .imprint .repeat { transform: scaleX(-1); }
 .note:focus { outline: none; }
@@ -142,13 +141,13 @@ dd { margin: 0; }
 .event .pattern { margin-top: 1.7rem; }
 #dunk .path { margin-top: 0; }
 @media (hover: hover) {
-  .directory a:hover code, .masthead nav a:hover, .page a:hover { background: var(--periwinkle); }
+  .directory a:hover code, .feed a:last-child:hover, .masthead nav a:hover, .page a:hover { background: var(--periwinkle); }
   .directory a:hover code { text-decoration-thickness: 2px; }
   .mark-link:hover, .star:hover { outline: 2px solid var(--blue); outline-offset: 3px; }
 }
 @media (max-width: 52rem) {
   .signature { width: 54%; }
-  .directory a { grid-template-columns: 32% 1fr; }
+  .directory > * { grid-template-columns: 32% 1fr; }
   .page dl div, .event { grid-template-columns: 1fr; gap: .65rem; }
   .event { gap: 2rem; }
   .event h1 { width: min(100%, 25rem); }
@@ -163,7 +162,7 @@ dd { margin: 0; }
   h1 { font-size: clamp(2.1rem, 8.65vw, 2.8rem); line-height: 1.04; }
   .intro { padding: 1.85rem 0 2.1rem; }
   .intro p { font-size: 1.1875rem; line-height: 1.45; margin-top: 1rem; }
-  .directory a { grid-template-columns: 1fr; gap: .25rem; padding: .875rem 0; }
+  .directory > * { grid-template-columns: 1fr; gap: .25rem; padding: .875rem 0; }
   .directory code { font-size: 1.0625rem; }
   .note { font-size: 1rem; gap: .7rem; padding-top: 1.6rem; }
   .note span + span { margin-top: .65rem; }

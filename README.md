@@ -4,11 +4,17 @@ A public library of prompts and research records for checking technical calculat
 
 ## Preview the website
 
-Open [web/index.html](web/index.html) in a browser. The pages share [style.css](web/style.css) and the original [brand artwork](web/assets/). All page links work offline. To preview the directory URLs locally, run this from the project root and open [localhost:8000](http://127.0.0.1:8000/).
+On a Mac, double-click [preview.command](preview.command) in Finder. It opens the site in your browser and serves only `web/` on your computer. Press Control-C in Terminal to stop it. The preview uses Python 3 with no extra packages.
+
+Alternatively, run this from the project root and open [localhost:8000](http://127.0.0.1:8000/).
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1 --directory web
 ```
+
+Edit [web/index.html](web/index.html) and the individual section pages directly. They share [style.css](web/style.css) and the original [brand artwork](web/assets/).
+
+## Publish the website
 
 Only [web/](web/) goes to Netlify. The [configuration](netlify.toml) sets the publish directory. There is no build step. Keep drafts, unreleased data and private submissions outside this directory. Before launch, verify that the corrections mailbox receives messages and that the publication disclosure reflects the process in use.
 
