@@ -1,0 +1,188 @@
+/* The local reader loads web/style.css first for the masthead, palette and type. */
+.reader main { overflow-wrap: anywhere; }
+.reader .masthead nav, .reader .byline, .reader .document-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .4rem 1.5rem;
+}
+.reader .document-head {
+  padding-bottom: 1.6rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--ink);
+}
+.reader :is(.kicker, .byline, .document-actions, .contents h2, .copy-code) {
+  font: .875rem/1.45 var(--mono);
+}
+.reader .kicker, .reader .contents h2 {
+  color: var(--blue);
+  letter-spacing: .035em;
+  text-transform: uppercase;
+}
+.reader .kicker { margin-bottom: 1rem; }
+.reader .document-head h1 { max-width: 36ch; }
+.reader .subtitle {
+  margin-top: 1rem;
+  max-width: 66ch;
+  font-size: clamp(1.1875rem, 2vw, 1.5rem);
+  line-height: 1.45;
+  letter-spacing: -.011em;
+}
+.reader .byline, .reader .document-actions { margin-top: 1.1rem; }
+.reader :is(.copy-markdown, .copy-code) {
+  background: transparent;
+  border: 0;
+  color: var(--blue);
+  cursor: pointer;
+  padding: .2rem 0;
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}
+.reader .copy-markdown { font: inherit; }
+.reader :is(.document-actions, .code-block) textarea {
+  width: 100%;
+  font: .875rem/1.5 var(--mono);
+}
+.reader :is(button, [tabindex]):focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+.reader main :is(a, button):hover { background: var(--periwinkle); }
+
+/* Contents precede the text in reading order, and move into the wide margin. */
+.reader .contents { font-size: 1rem; line-height: 1.4; margin-bottom: 2rem; }
+.reader .contents ul { margin: .7rem 0 0; padding: 0; list-style: none; }
+.reader .contents ul ul { margin: 0 0 0 1rem; }
+.reader .contents a { display: inline-block; padding-block: .36rem; }
+@media screen and (min-width: 60rem) {
+  .reader .reading-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+  }
+  .reader .contents {
+    grid-area: 1 / 2;
+    width: min(21vw, 16.5rem);
+    margin-left: clamp(2rem, 5vw, 4.5rem);
+    position: sticky;
+    top: 1.5rem;
+    max-height: calc(100vh - 3rem);
+    padding: .3rem;
+    overflow: auto;
+  }
+  .reader .contents > ul > li { border-top: 1px solid var(--hairline); }
+}
+
+/* Keep a comfortable line length even when a table needs the full column. */
+.reader .prose { min-width: 0; }
+.reader .prose > :is(ul, ol, dl, blockquote) { max-width: 68ch; }
+.reader .prose :where(ul, ol, dl, pre, blockquote, figure, hr) { margin: 0; }
+.reader .prose > * + *, .reader .prose p + p { margin-top: 1em; }
+.reader .prose :is(ul, ol) { padding-left: 1.45em; }
+.reader .prose :is(li + li, li > ul, li > ol) { margin-top: .5em; }
+.reader .prose li::marker { color: var(--blue); }
+.reader .prose hr { border: 0; border-top: 1px solid var(--ink); }
+.reader .prose dd { margin: .45em 0 1em; }
+.reader .prose blockquote {
+  padding-left: 1.25em;
+  border-left: 3px solid var(--blue);
+}
+.reader .prose :is(h2, h3, h4, h5, h6) {
+  position: relative;
+  margin-block: 1.35em .5em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.reader .prose > :first-child { margin-top: 0; }
+.reader .prose :is(h2, h3, h4, h5, h6) + * { margin-top: 0; }
+.reader .prose h3 { font: italic 400 1.45em/1.2 var(--display); letter-spacing: -.02em; }
+.reader .prose :is(h4, h5, h6, dt) { font: bold 1em/1.4 var(--text); letter-spacing: normal; }
+.reader .prose h2.finding { border-top: 1px solid var(--blue); padding-top: .7em; }
+.reader .permalink {
+  margin-left: .5em;
+  font: 1rem var(--mono);
+  letter-spacing: normal;
+  vertical-align: middle;
+}
+.reader .prose [id] { scroll-margin-top: 1.5rem; }
+.reader .prose :target { background-color: var(--periwinkle); }
+
+/* Let oversized formulae, code and data scroll independently of the page. */
+.reader .prose math { font-family: "STIX Two Math", "Cambria Math", math; }
+.reader .prose math[display="inline"] { max-width: 100%; overflow-x: auto; }
+.reader .prose math[display="block"] {
+  width: max-content;
+  min-width: 100%;
+  padding-block: .55em;
+}
+.reader .prose p:has(> math[display="block"]),
+.reader .table-scroll, .reader .prose pre {
+  display: block;
+  overflow-x: auto;
+}
+.reader .prose :is(code, kbd, samp) { font: .86em/1.5 var(--mono); }
+.reader .code-block {
+  display: flex;
+  flex-direction: column;
+  border-block: 1px solid var(--hairline);
+  padding-block: .7rem 1rem;
+  gap: .5rem;
+}
+.reader .copy-code { order: -1; align-self: flex-end; }
+.reader .prose pre { tab-size: 4; line-height: 1.4; }
+.reader .prose pre code { display: block; }
+.reader .sourceCode :is(.kw, .cf, .bu, .fu) { color: var(--blue); }
+.reader .sourceCode .co { font-style: italic; }
+
+.reader .prose :is(figure, .table-scroll) { margin-block: 1.75em; }
+.reader .prose img { max-width: 100%; height: auto; }
+.reader .prose table {
+  width: 100%;
+  border-collapse: collapse;
+  border-block: 1px solid var(--ink);
+  font-size: .9em;
+  line-height: 1.4;
+  font-variant-numeric: lining-nums tabular-nums;
+  text-align: left;
+}
+.reader .prose :is(th, td) { min-width: 6em; padding: .6em .75em; vertical-align: top; }
+.reader .prose th { text-align: inherit; border-bottom: 1px solid var(--ink); }
+.reader .prose tbody tr + tr { border-top: 1px solid var(--hairline); }
+.reader .prose :is(caption, figcaption) { text-align: left; font: 1rem/1.5 var(--text); }
+.reader .prose caption { padding-bottom: .6rem; }
+.reader .prose figcaption { margin-top: .7rem; }
+.reader .footnote-ref { font-family: var(--mono); }
+.reader .footnote-back { margin-left: .35em; }
+.reader .prose :is(.footnotes, .references) { font-size: 1rem; line-height: 1.5; }
+.reader .footnotes { margin-top: 2.5rem; }
+.reader .footnotes hr { margin-bottom: 1.25rem; }
+.reader .csl-entry { max-width: 68ch; padding-left: 1.4em; text-indent: -1.4em; }
+.reader .csl-entry + .csl-entry { margin-top: .75em; }
+
+@page { size: letter; margin: .75in; }
+@media print {
+  body.reader { font: 11pt/15pt var(--text); }
+  .reader :is(.masthead nav, .contents, .document-actions, .copy-code, .permalink, .footnote-back) { display: none; }
+  .reader .document-head { margin-bottom: 16pt; padding-bottom: 12pt; border-width: 1pt; }
+  .reader .document-head h1 { font-size: 30pt; }
+  .reader .subtitle { font-size: 14pt; }
+  .reader .prose h2 { font-size: 19pt; }
+  .reader :is(h1, h2, h3, h4, h5, h6, caption) { break-after: avoid; }
+  .reader :is(figure, tr, .csl-entry) { break-inside: avoid; }
+  .reader .prose :is(p, ul, ol, dl, .csl-entry) { max-width: none; orphans: 3; widows: 3; }
+  .reader .prose :is(.footnotes, .references, caption, figcaption, table),
+  .reader :is(.kicker, .byline) { font-size: 9pt; line-height: 12pt; }
+  .reader .prose :is(.table-scroll, pre, p:has(> math[display="block"])) { overflow: visible; }
+  .reader .prose pre { white-space: pre-wrap; }
+  .reader .prose :is(th, td) { min-width: 0; padding: .4em; }
+  .reader .prose :target { background: transparent; }
+}
+
+/* Local document index */
+.reader .collection + .collection { margin-top: 3rem; }
+.reader .collection h2 { margin-bottom: 1rem; }
+.reader .collection .directory > a { grid-template-columns: 40% 1fr; gap: 1rem; }
+.reader .collection code { font-size: 1rem; }
+@media (max-width: 48rem) {
+  .reader .collection .directory > a { grid-template-columns: 1fr; gap: .25rem; }
+}

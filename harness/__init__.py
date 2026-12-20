@@ -1,0 +1,1 @@
+"""Single-study research runner."""

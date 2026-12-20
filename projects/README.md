@@ -1,5 +1,7 @@
 # Study records
 
+See the [regulatory audit candidates](candidates.md) for proposed studies and the five priorities.
+
 Use one directory per study. Create folders as material becomes available.
 
 ```text

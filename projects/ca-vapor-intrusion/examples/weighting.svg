@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" width="720" height="320"
+     role="img" aria-labelledby="title description">
+  <title id="title">Indoor air to subslab gas ratios in three synthetic buildings</title>
+  <desc id="description">Equal building weights give a mean of 2.0%. Pooling the concentrations gives 3.4%. Both bars start at zero.</desc>
+  <rect width="720" height="320" fill="#F8F6EF"/>
+  <g font-family="Georgia, serif" font-size="27" fill="#161616">
+    <text x="36" y="46">Mean of building ratios</text>
+    <text x="36" y="174">Ratio of pooled concentrations</text>
+  </g>
+  <!-- The linear scale begins at x = 36. One percentage point spans 162 units. -->
+  <g fill="#C9D8FF">
+    <rect x="36" y="64" width="648" height="46"/>
+    <rect x="36" y="192" width="648" height="46"/>
+  </g>
+  <rect x="36" y="64" width="324" height="46" fill="#161616"/>
+  <rect x="36" y="192" width="550.8" height="46" fill="#183FE2"/>
+  <g font-family="Menlo, monospace" font-size="25" fill="#FFFFFF" text-anchor="end">
+    <text x="346" y="96">2.0%</text>
+    <text x="572.8" y="224">3.4%</text>
+  </g>
+  <path d="M36 258H684 M36 258v8 M198 258v8 M360 258v8 M522 258v8 M684 258v8"
+        fill="none" stroke="#161616" stroke-width="1.5"/>
+  <g font-family="Menlo, monospace" font-size="22" fill="#161616" text-anchor="middle">
+    <text x="36" y="295">0%</text>
+    <text x="198" y="295">1%</text>
+    <text x="360" y="295">2%</text>
+    <text x="522" y="295">3%</text>
+    <text x="684" y="295">4%</text>
+  </g>
+</svg>
